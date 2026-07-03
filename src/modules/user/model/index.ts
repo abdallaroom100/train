@@ -1,0 +1,36 @@
+import mongoose, { InferSchemaType } from "mongoose";
+
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      min: [3, "name field must be atleast 3 chars"],
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
+    gender: {
+      type: String,
+      required: true,
+      enum: ["male", "female"],
+    },
+    password: {
+      type: String,
+      required: true,
+      min: [6, "password field must be atleast 6 chars"],
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+export type UserType = InferSchemaType<typeof userSchema>
+ 
+const User = mongoose.model("trainuser",userSchema)
+
+export default User
