@@ -18,6 +18,10 @@ class UserServices {
   async delete(id: string) {
     await userRepository.delete(id);
   }
+
+  async list(page?:number) {
+    return await userRepository.list(page)
+  }
   async login(email:string,password:string){
    const user = await userRepository.findBy("email",email)
    if(!user)

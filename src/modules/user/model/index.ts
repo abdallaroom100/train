@@ -30,7 +30,10 @@ const userSchema = new mongoose.Schema(
 );
 
 export type UserType = InferSchemaType<typeof userSchema>
- 
-const User = mongoose.model("trainuser",userSchema)
 
+const User = mongoose.model("trainuser",userSchema)
+userSchema.index({
+  email:"text",
+  name:"text"
+})
 export default User
