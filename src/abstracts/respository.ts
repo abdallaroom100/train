@@ -1,6 +1,6 @@
 import mongoose, { Model } from "mongoose";
 
-abstract class baseRepository<T> {
+abstract class BaseRepository<T> {
   /**
    * defaultLimit for limiting number of  records
    */
@@ -53,4 +53,4 @@ abstract class baseRepository<T> {
   }
 }
 
-export default baseRepository;
+export default BaseRepository;

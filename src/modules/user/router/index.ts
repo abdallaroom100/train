@@ -7,8 +7,7 @@ import loginUserSchema from "../validation/loginSchema"
 import listUserController from "../controllers/list"
 
 const userRouter = Router()
-
-
+   
 userRouter.post("/register",validationHandler(registerUserValidation),RegisterUserController)
 userRouter.post("/login",validationHandler(loginUserSchema),loginUserController)
 userRouter.get("/",listUserController)
