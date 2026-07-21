@@ -9,6 +9,7 @@ const cartSchema = new Schema(
       type: mongoose.Types.ObjectId,
       ref: "User",
       unique: true,
+      required:true
     },
     totalPrice: {
       type: Number,

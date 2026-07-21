@@ -1,10 +1,11 @@
 import { NextFunction, Request, Response } from "express";
-import z, {  ZodObject } from "zod";
+import z, { ZodObject } from "zod";
 
 const validationHandler = (schema: ZodObject) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      schema.parse(req.body);
+      const validated = schema.parse(req.body);
+      req.validated = validated;
       next();
     } catch (error) {
       if (error instanceof z.ZodError) {

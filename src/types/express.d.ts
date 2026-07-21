@@ -10,7 +10,8 @@ declare global {
       userId: string;
       product:Document & ProductType;
       cart: Document & CartType;
-      cartItem:Document & CartItemType
+      cartItem: Document & CartItemType;
+      validated:Record<string,unknown>
     }
   }
   interface Function {

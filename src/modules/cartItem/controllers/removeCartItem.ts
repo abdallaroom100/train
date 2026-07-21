@@ -61,3 +61,6 @@ removeCartItem.validation = async (
     next(error);
   }
 };
+
+
+export default removeCartItem

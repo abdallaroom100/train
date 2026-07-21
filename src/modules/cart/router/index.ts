@@ -1,11 +1,8 @@
 import authUser from "@/modules/user/middleware/authUser";
 import { Router } from "express";
-import createCartController from "../controllers/createCart";
+import getUserCart from "../controllers/getUserCart";
 
+const cartRouter = Router();
 
-
-const cartRouter = Router()
-
-cartRouter.post("/",authUser,createCartController)
-
-export default cartRouter
+cartRouter.get("/", authUser, getUserCart);
+export default cartRouter;
